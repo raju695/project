@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-  
+import ToastMessage, { showSuccessToast, showErrorToast } from '../../ToastMessage'; 
 
 const UserRegistration = () => {
     const [formData, setFormData] = useState({
-        firstname: '',
+        name: '', // Updated from firstname to name
         rollnumber: '',
         email: '',
         password: '',
-        phone: '',
+        phone_number: '', // Updated to match serializer field
         gender: '',
         department: '',
         Cpassword: '',
@@ -24,18 +24,39 @@ const UserRegistration = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        axios.post('http://127.0.0.1:8000/registration/', formData)
+
+        // Ensure password and confirm password match
+        if (formData.password !== formData.Cpassword) {
+            showErrorToast('Passwords do not match!');
+            return;
+        }
+
+        // Prepare data for registration
+        const dataToSubmit = {
+            name: formData.name,
+            roll_number: formData.rollnumber, // Updated field name to match the serializer
+            phone_number: formData.phone_number, // Updated field name to match the serializer
+            email: formData.email,
+            password: formData.password,
+            gender: formData.gender,
+            department: formData.department,
+        };
+
+        axios.post('http://localhost:8000/myapp/register-user/', dataToSubmit)
             .then(response => {
                 console.log('User Created', response.data);
+                showSuccessToast('Registration successful!');
+               
             })
             .catch(error => {
                 console.error('There was an error!', error);
+                showErrorToast('Registration failed! Please try again.');
             });
-        navigate('/');
     };
 
     return (
         <div className="registration-container">
+            <ToastMessage />
             <div className="card">
                 <h1 className="headingreg">User Registration Form</h1>
                 <form onSubmit={handleSubmit}>
@@ -44,9 +65,9 @@ const UserRegistration = () => {
                             <label><b>Name:</b></label>
                             <input 
                                 type="text" 
-                                name="firstname" 
+                                name="name" // Changed from firstname to name
                                 placeholder="Enter your name" 
-                                value={formData.firstname} 
+                                value={formData.name} // Updated to reflect name
                                 onChange={handleChange} 
                                 required 
                             />
@@ -68,9 +89,9 @@ const UserRegistration = () => {
                             <label><b>Phone No:</b></label>
                             <input 
                                 type="tel" 
-                                name="phone" 
+                                name="phone_number" // Updated to match the serializer
                                 placeholder="Enter your phone number" 
-                                value={formData.phone} 
+                                value={formData.phone_number} // Updated to match the serializer
                                 onChange={handleChange} 
                                 required 
                             />
@@ -140,7 +161,7 @@ const UserRegistration = () => {
                     <button type="submit" className="submit-btn"><b>Submit</b></button>
                     <p className="note">
                         <b>NOTE</b>: Have an account?{' '}
-                        <a href="#!" onClick={() => navigate('/')}>Login</a>
+                        <a href="/" onClick={() => navigate('/')}>Login</a>
                     </p>
                 </form>
             </div>

@@ -1,19 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Modal, Button, Form, Table, Dropdown } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { useNavigate } from 'react-router-dom';  // Import useNavigate for navigation
+import { useNavigate } from 'react-router-dom'; 
 
-function AdminDashboard() {
+function AdminCollection() {
     const [showModal, setShowModal] = useState(false);
-    const[adminDetails, setAdminDetails] = useState([]);
+    const [adminDetails, setAdminDetails] = useState([]); 
     const [booksIsActive, setBooksIsActive] = useState(true);
     const [issuedBooksIsActive, setIssuedBooksIsActive] = useState(false);
-    const [activeTab, setActiveTab] = useState('books'); // To toggle between Books and Issued Books
+    const [activeTab, setActiveTab] = useState('books'); 
     const [books, setBooks] = useState([]);
-    const [issuedBooks, setIssuedBooks] = useState([]); // For storing issued books
+    const [issuedBooks, setIssuedBooks] = useState([]);
     const [selectedDepartment, setSelectedDepartment] = useState('');
     const [dropdownOpen, setDropdownOpen] = useState(false);
-    const navigate = useNavigate();  // For filtering by department
+    const [adminName, setAdminName] = useState(''); // State for admin name
+    const navigate = useNavigate();  
     const [newBook, setNewBook] = useState({
         studentId: '',
         bookId: '',
@@ -21,12 +22,16 @@ function AdminDashboard() {
         count: 1,
         department: '',
     });
+
     const [newIssue, setNewIssue] = useState({
         studentId: '',
         bookId: '',
         author: '',
         department: '',
-        status: 'pending', // For action column status
+        issuedDate: '',
+        returnTime: '',
+        returnTimeColor: 'black',
+        status: 'Issued', 
     });
 
     const handleShowModal = () => setShowModal(true);
@@ -37,13 +42,11 @@ function AdminDashboard() {
     };
 
     const handleProfile = () => {
-        // Navigate to profile page
         navigate('/UserProfile');
     };
 
     const handleLogout = () => {
-        // Handle logout functionality
-        navigate('/')
+        navigate('/');
     };
 
     const handleInputChange = (e) => {
@@ -80,22 +83,46 @@ function AdminDashboard() {
     };
 
     const handleAddIssue = () => {
-        setIssuedBooks([...issuedBooks, newIssue]);
+        const updatedIssue = { ...newIssue, issuedDate: new Date().toLocaleString() };
+        setIssuedBooks([...issuedBooks, updatedIssue]);
         setNewIssue({
             studentId: '',
             bookId: '',
             author: '',
             department: '',
-            status: 'pending',
+            issuedDate: '',
+            returnTime: '',
+            returnTimeColor: 'black',
+            status: 'Issued',
         });
         handleCloseModal();
+
+        setTimeout(() => {
+            updatedIssue.returnTime = new Date().toLocaleString();
+            updatedIssue.returnTimeColor = 'black'; 
+            setIssuedBooks((prev) => [...prev.slice(0, -1), updatedIssue]);
+
+            setTimeout(() => {
+                updatedIssue.returnTimeColor = 'red';
+                updatedIssue.status = 'Not Submitted'; 
+                setIssuedBooks((prev) => [...prev.slice(0, -1), updatedIssue]);
+            }, 5000);
+        }, 5000);
     };
 
     const handleDepartmentChange = (e) => {
-        setSelectedDepartment(e.target.value); // Update selected department
+        setSelectedDepartment(e.target.value);
     };
 
-    // Filter books or issued books based on the selected department
+    useEffect(() => {
+        // Simulate fetching the admin name when the component loads
+        const fetchAdminName = () => {
+            // Replace 'John Doe' with actual fetching logic from props, API, or localStorage
+            setAdminName('raju'); 
+        };
+        fetchAdminName();
+    }, []);
+
     const filteredBooks = books.filter(
         (book) => selectedDepartment === '' || book.department === selectedDepartment
     );
@@ -107,6 +134,11 @@ function AdminDashboard() {
     return (
         <div className="admin-collection-container">
             <div className="content">
+                {/* Dynamically display the admin's name in the welcome message */}
+                <h1 className="welcome1">
+    Welcome to, <span className="admin-name">{adminName}</span>
+</h1>
+
                 <div className="header">
                     <div className="button-group">
                         <button onClick={activeChange1} className={booksIsActive ? 'active' : 'tab-button'}>
@@ -138,9 +170,10 @@ function AdminDashboard() {
                     <Table striped bordered hover className="table">
                         <thead>
                             <tr>
-                                <th>Book Name</th>
-                                <th>Book ID</th>
+                                <th>S.No</th>
                                 <th>Author</th>
+                                <th>Book ID</th>
+                                <th>Book Name</th>
                                 <th>Count</th>
                                 <th>Department</th>
                             </tr>
@@ -148,9 +181,10 @@ function AdminDashboard() {
                         <tbody>
                             {filteredBooks.map((book, index) => (
                                 <tr key={index}>
-                                    <td>{book.studentId}</td>
-                                    <td>{book.bookId}</td>
+                                    <td>{index + 1}</td>
                                     <td>{book.author}</td>
+                                    <td>{book.bookId}</td>
+                                    <td>{book.studentId}</td>
                                     <td>{book.count}</td>
                                     <td>{book.department}</td>
                                 </tr>
@@ -161,9 +195,11 @@ function AdminDashboard() {
                     <Table striped bordered hover className="table">
                         <thead>
                             <tr>
+                                <th>S.No</th>
                                 <th>Student ID</th>
                                 <th>Book ID</th>
-                                <th>Author</th>
+                                <th>Issued Date</th>
+                                <th>Returned Time</th>
                                 <th>Department</th>
                                 <th>Status</th>
                             </tr>
@@ -171,29 +207,43 @@ function AdminDashboard() {
                         <tbody>
                             {filteredIssuedBooks.map((issue, index) => (
                                 <tr key={index}>
+                                    <td>{index + 1}</td>
                                     <td>{issue.studentId}</td>
                                     <td>{issue.bookId}</td>
-                                    <td>{issue.author}</td>
+                                    <td>{issue.issuedDate}</td>
+                                    <td style={{ color: issue.returnTimeColor }}>{issue.returnTime || "N/A"}</td>
                                     <td>{issue.department}</td>
                                     <td>
                                         <Dropdown>
-                                            <Dropdown.Toggle id="dropdown-basic">
+                                            <Dropdown.Toggle
+                                                id="dropdown-basic"
+                                                style={{
+                                                    backgroundColor:
+                                                        issue.status === "Submitted"
+                                                            ? "green"
+                                                            : issue.status === "Not Submitted"
+                                                            ? "red"
+                                                            : "blue",
+                                                    color: "white",
+                                                    border: "none",
+                                                }}
+                                            >
                                                 {issue.status}
                                             </Dropdown.Toggle>
                                             <Dropdown.Menu>
                                                 <Dropdown.Item onClick={() => {
                                                     const updatedIssues = [...issuedBooks];
-                                                    updatedIssues[index].status = 'issued';
+                                                    updatedIssues[index].status = "Issued";
                                                     setIssuedBooks(updatedIssues);
                                                 }}>Issued</Dropdown.Item>
                                                 <Dropdown.Item onClick={() => {
                                                     const updatedIssues = [...issuedBooks];
-                                                    updatedIssues[index].status = 'not submitted';
+                                                    updatedIssues[index].status = "Not Submitted";
                                                     setIssuedBooks(updatedIssues);
                                                 }}>Not Submitted</Dropdown.Item>
                                                 <Dropdown.Item onClick={() => {
                                                     const updatedIssues = [...issuedBooks];
-                                                    updatedIssues[index].status = 'submit';
+                                                    updatedIssues[index].status = "Submitted";
                                                     setIssuedBooks(updatedIssues);
                                                 }}>Submitted</Dropdown.Item>
                                             </Dropdown.Menu>
@@ -204,7 +254,7 @@ function AdminDashboard() {
                         </tbody>
                     </Table>
                 )}
-                
+
                 {/* Add New Book Modal */}
                 <Modal show={showModal && activeTab === 'books'} onHide={handleCloseModal} centered>
                     <Modal.Header closeButton>
@@ -213,7 +263,7 @@ function AdminDashboard() {
                     <Modal.Body>
                         <Form className="modalView">
                             <Form.Group className="mb-3">
-                                <Form.Label><b>Name </b></Form.Label>
+                                <Form.Label><b>Name :- </b></Form.Label>
                                 <Form.Control
                                     type="text"
                                     placeholder="Enter Book Name"
@@ -223,7 +273,7 @@ function AdminDashboard() {
                                 />
                             </Form.Group>
                             <Form.Group className="mb-3">
-                                <Form.Label><b>ID</b></Form.Label>
+                                <Form.Label><b>ID :-</b></Form.Label>
                                 <Form.Control
                                     type="text"
                                     placeholder="Enter Book ID"
@@ -233,51 +283,40 @@ function AdminDashboard() {
                                 />
                             </Form.Group>
                             <Form.Group className="mb-3">
-                                <Form.Label><b>Author</b></Form.Label>
+                                <Form.Label><b>Author :-</b></Form.Label>
                                 <Form.Control
                                     type="text"
-                                    placeholder="Enter Author"
+                                    placeholder="Enter Author Name"
                                     name="author"
                                     value={newBook.author}
                                     onChange={handleInputChange}
                                 />
                             </Form.Group>
                             <Form.Group className="mb-3">
-                                <Form.Label><b>Count</b></Form.Label>
+                                <Form.Label><b>Count :-</b></Form.Label>
                                 <Form.Control
                                     type="number"
-                                    placeholder="Enter Book Count"
+                                    placeholder="Enter Count"
                                     name="count"
                                     value={newBook.count}
                                     onChange={handleInputChange}
                                 />
                             </Form.Group>
                             <Form.Group className="mb-3">
-                                <Form.Label><b>Department</b></Form.Label>
-                                <Form.Select
+                                <Form.Label><b>Department :-</b></Form.Label>
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Enter Department"
                                     name="department"
                                     value={newBook.department}
                                     onChange={handleInputChange}
-                                >
-                                    <option value=""></option>
-                                    <option>DCME</option>
-                                    <option>DECE</option>
-                                    <option>DEEE</option>
-                                    <option>DME</option>
-                                    <option>DAU</option>
-                                    <option>DAA</option>
-                                    <option>DCE</option>
-                                </Form.Select>
+                                />
                             </Form.Group>
                         </Form>
                     </Modal.Body>
                     <Modal.Footer>
-                        <button classname="secondary" onClick={handleCloseModal}>
-                            Close
-                        </button>
-                        <button classname="primary" onClick={handleAddBook}>
-                            Add Book
-                        </button>
+                        <Button variant="secondary" onClick={handleCloseModal}>Close</Button>
+                        <Button variant="primary" onClick={handleAddBook}>Add Book</Button>
                     </Modal.Footer>
                 </Modal>
 
@@ -289,7 +328,7 @@ function AdminDashboard() {
                     <Modal.Body>
                         <Form className="modalView">
                             <Form.Group className="mb-3">
-                                <Form.Label><b>Student ID</b></Form.Label>
+                                <Form.Label><b>Student ID :</b></Form.Label>
                                 <Form.Control
                                     type="text"
                                     placeholder="Enter Student ID"
@@ -299,7 +338,7 @@ function AdminDashboard() {
                                 />
                             </Form.Group>
                             <Form.Group className="mb-3">
-                                <Form.Label><b>Book ID</b></Form.Label>
+                                <Form.Label><b>Book ID :</b></Form.Label>
                                 <Form.Control
                                     type="text"
                                     placeholder="Enter Book ID"
@@ -309,101 +348,32 @@ function AdminDashboard() {
                                 />
                             </Form.Group>
                             <Form.Group className="mb-3">
-                                <Form.Label><b>Author</b></Form.Label>
-                                <Form.Control
-                                    type="text"
-                                    placeholder="Enter Author"
-                                    name="author"
-                                    value={newIssue.author}
-                                    onChange={handleInputChange}
-                                />
-                            </Form.Group>
-                            <Form.Group className="mb-3">
-                                <Form.Label><b>Department</b></Form.Label>
+                                <Form.Label><b>Department :</b></Form.Label>
                                 <Form.Select
                                     name="department"
                                     value={newIssue.department}
                                     onChange={handleInputChange}
                                 >
-                                    <option value=""></option>
-                                    <option>DCME</option>
-                                    <option>DECE</option>
-                                    <option>DEEE</option>
-                                    <option>DME</option>
+                                    <option value="">Select Department</option>
+                                    <option>CME</option>
+                                    <option>ECE</option>
+                                    <option>EEE</option>
+                                    <option>ME</option>
+                                    <option>AA</option>
                                     <option>DAU</option>
-                                    <option>DAA</option>
                                     <option>DCE</option>
-                                </Form.Select>
-                            </Form.Group>
-                            <Form.Group className="mb-3">
-                                <Form.Label><b>Status</b></Form.Label>
-                                <Form.Select
-                                    name="status"
-                                    value={newIssue.status}
-                                    onChange={handleInputChange}
-                                >
-                                    <option value=""></option>
-                                    <option>Issued</option>
-                                    <option>Not Submitted</option>
-                                    <option>Submitted</option>
                                 </Form.Select>
                             </Form.Group>
                         </Form>
                     </Modal.Body>
                     <Modal.Footer>
-                        <button className="secondary" onClick={handleCloseModal}>
-                            Close
-                        </button>
-                        <button className="primary" onClick={handleAddIssue}>
-                            Add Issue
-                        </button>
+                        <Button variant="secondary" onClick={handleCloseModal}>Close</Button>
+                        <Button variant="primary" onClick={handleAddIssue}>Add Issue</Button>
                     </Modal.Footer>
                 </Modal>
-            </div>
-            
-            <div className="navbar-right">
-                <div className="profile-section" onClick={toggleDropdown}>
-                    {adminDetails.imagePreview ? (
-                        <img
-                            src={adminDetails.imagePreview}
-                            alt="Profile Preview"
-                            className="profileAU"
-                        />
-                    ) : (
-                        <div className="noImageAU">No Image</div>
-                    )}
-                </div>
-
-                {dropdownOpen && (
-                    <div className="dropdown-menu show">
-                        <div className="profile-details">
-                            {adminDetails.imagePreview ? (
-                                <img
-                                    src={adminDetails.imagePreview}
-                                    alt="Profile Preview"
-                                    className="profileAU"
-                                />
-                            ) : (
-                                <div>No Image</div>
-                            )}
-                            <div className="profile-info">
-                                <h4>{adminDetails.name}</h4>
-                                <p>{adminDetails.role}</p>
-                            </div>
-                        </div>
-                        <ul className="dropdown-list">
-                            <li onClick={handleProfile}>
-                                <i className="bi bi-person"></i> Profile
-                            </li>
-                            <li onClick={handleLogout}>
-                                <i className="bi bi-box-arrow-right"></i> Logout
-                            </li>
-                        </ul>
-                    </div>
-                )}
             </div>
         </div>
     );
 }
 
-export default AdminDashboard;
+export default AdminCollection;

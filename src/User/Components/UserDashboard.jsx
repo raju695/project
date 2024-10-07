@@ -43,7 +43,7 @@ const UserDashboard = ({ adminDetails = {} }) => {
 
     return (
         <div className="user-collection">
-            <h1 className='welcome'>Welcome To The Store</h1>
+            <h1 className='welcome'>Welcome To The UserDashboard</h1>
             <div className="controls">
                 <div className="left-controls">
                     <button

@@ -6,17 +6,31 @@
 /* adminuserlogin 4 to 166 */
 
 .login-container {
-  background-image: url('./Assets/images/apt.jpg');
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
+  overflow: hidden; /* Prevent content from spilling out */
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('./Assets/images/apt.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  filter: blur(2px); /* Apply blur effect */
+  z-index: -1; /* Ensure the image is behind the content */
 }
+
 
 .login-card {
   background-color: white;
@@ -184,7 +198,7 @@
 
 /* Background and container styling */
 .registration-container {
-  background-image: url('./Assets/images/img1.jpg');
+  background-image: url('./Assets/images/img2.jpg');
   min-height: 100vh; /* Keep the full height of the viewport */
   display: flex;
   flex-direction: column;
@@ -322,6 +336,26 @@ select {
 }
 
 
+/* Custom Toast Styling */
+.Toastify__toast {
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.Toastify__toast--success {
+  background-color: #28a745;
+}
+
+.Toastify__toast--error {
+  background-color: #dc3545;
+}
+
+.Toastify__progress-bar {
+  background-color: #fff; /* Customize progress bar color */
+}
+
+
+
 
 /* adminuserotp 257 to 380 */
 /* Keyframes for Animations */
@@ -369,7 +403,7 @@ select {
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: url('./Assets/images/img2.jpg');
+  background-image: url('./Assets/images/img1.jpg');
   background-size: cover; /* Cover the entire container */
   filter: blur(5px); /* Adjust blur intensity */
   z-index: 0; /* Place behind other content */
@@ -496,7 +530,7 @@ select {
   justify-content: center;
   min-height: 100vh;
   background-color: #ccdcde;
-  background-image: url('./Assets/images/lib1.jpeg');
+  background-image: url('./Assets/images/welcome.jpg');
   background-size: 100% 100%;
   font-family: 'Merriweather', serif;
 }
@@ -538,21 +572,78 @@ select {
   width: 100%;
   margin-top: 20px;
   color: #00acb1;
+  border-collapse: collapse;  /* Ensures no gaps between table cells */
 }
+
+.table th, 
+.table td {
+  border: 2px solid #333;  /* Darker border for table cells */
+  padding: 10px;
+  text-align: left;
+}
+
+.table th {
+  background-color: #f2f2f2;  /* Light background for table header */
+  font-weight: bold;
+  position: relative;
+}
+
+.table th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;  /* Thickness of the line */
+  background-color: #777;  /* Color of the subtle line */
+}
+
+.table td {
+  background-color: #fff;  /* White background for table rows */
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f9f9f9;  /* Light stripe effect for odd rows */
+}
+
+.table-hover tbody tr:hover {
+  background-color: #d3f9f9;  /* Hover effect for rows */
+}
+
 
 .modeltitle{
   color: brown;
   margin-left: 150px; 
 }
-
 .mb-3 {
   margin-bottom: 1rem;
-  color: brown;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   width: 100%;
-
 }
+
+.mb-3 label {
+  width: 30%; /* Set label to a fixed width */
+  margin-right: 1px; /* Adjust the gap between the label and the input */
+  color: green;
+}
+
+.mb-3 input {
+  width: 90%; /* Set input to take up the rest of the width */
+  padding: 5px; /* Add padding to make space for the border */
+  border: 1px solid #ccc; /* Default border */
+  /* transition: border 0.3s ease; Smooth transition for border change */
+  box-shadow: none;
+}
+
+/* Change the border color and size when the input is focused */
+.mb-3 input:focus {
+  border: 2px solid black; /* Change border color to blue and increase width */
+  outline: none; /* Remove default focus outline */
+  box-shadow: none;
+}
+
 
 .book-card {
   transition: all 0.3s ease;
@@ -573,6 +664,44 @@ select {
   border-radius: 10px;
   width: 120px;
 }
+
+.welcome1 {
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(90deg, #ff7e5f, #feb47b);
+  -webkit-background-clip: text;
+  color: transparent;
+  padding: 20px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  margin-top: 20px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.admin-name {
+  color: #fcb045;
+  font-style: italic;
+  font-weight: 900;
+  text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+  transition: color 0.5s ease;
+}
+
+.admin-name:hover {
+  color: #ff7e5f;
+}
+
+/* Animation for the welcome text */
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(-50px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
 
 .button-group {
   display: flex;
@@ -757,7 +886,7 @@ h1 {
 }
 
 .tab.active {
-  background-color: #ffa500;
+  background-color: #1a237a;
   color: white;
 }
 
@@ -780,8 +909,10 @@ h1 {
 
 .book-table th, .book-table td {
   padding: 12px 15px;
-  border: 1px solid #ddd;
-  text-align: left;
+  border: 2px solid black;
+  text-align: center;
+  font-weight: bold;
+
 }
 
 .book-table th {
@@ -880,11 +1011,11 @@ h1 {
 }
 
 
-css for profile logout kk na                                                                                                                                            .welcome {
+  .welcome {
   margin-top: -40px;
   margin-bottom: 80px;
-  color: white;
-  margin-left: 450px;
+  color: ORANGE;
+  margin-left: 400px;
 }
 
 .navbar-right {
@@ -1038,4 +1169,61 @@ css for profile logout kk na                                                    
   height: 50px;
   text-align: center;
   font-size: 10px;
+}
+
+
+
+/* WELCOME  */
+/* For the welcome page container */
+.welcome-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(270deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+  background-size: 800% 800%;
+  animation: backgroundAnimation 12s ease infinite;
+}
+
+/* Keyframe animation for the background */
+@keyframes backgroundAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Styling for the welcome message */
+.welcome-message {
+  text-align: center;
+  animation: textFadeIn 2s ease-in-out;
+}
+
+/* Animation for text fade-in */
+@keyframes textFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px); /* Slide in from below */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* Positioned correctly */
+  }
+}
+
+/* Styling the welcome text */
+.welcome-text {
+  color: #fff;
+  font-size: 3rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  animation: textZoom 3s ease-in-out;
+}
+
+/* Keyframe animation for slight zoom effect */
+@keyframes textZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
 }

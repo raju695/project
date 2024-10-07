@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 function AdminUserOtp({isAdmin}) {
   const [otp, setOtp] = useState(['', '', '', '']); // 4-digit OTP
+  const [isAdmin, setIsAdmin] = useState(false); 
   const [timer, setTimer] = useState(60); // 60-second countdown
   const [resendDisabled, setResendDisabled] = useState(true); // Resend button state
   const [isOtpComplete, setIsOtpComplete] = useState(false); // Check if OTP is complete
