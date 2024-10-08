@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-function AdminUserOtp() {
+function AdminUserOtp({isAdmin}) {
   const [otp, setOtp] = useState(['', '', '', '']); // 4-digit OTP
   const [timer, setTimer] = useState(60); // 60-second countdown
   const [resendDisabled, setResendDisabled] = useState(true); // Resend button state
@@ -19,8 +19,8 @@ function AdminUserOtp() {
   }, [timer]);
 
   // Handle OTP input change
-  const handleOtpChange = (value, index, event) => {
-    if (isNaN(value)) return; // Accept only numbers
+  const handleOtpChange = (value, index) => {
+    if (isNaN(value) && value !== '') return; // Accept only numbers or empty
 
     const newOtp = [...otp];
     newOtp[index] = value;
@@ -29,30 +29,42 @@ function AdminUserOtp() {
     // Check if OTP is complete
     setIsOtpComplete(newOtp.every(digit => digit !== ''));
 
-    if (event.key === 'Backspace' && value === '') {
-      // If backspace is pressed and current input is empty, move focus to the previous box
-      if (index > 0) {
-        document.getElementById(`otp-input-${index - 1}`).focus();
-      }
-    } else if (value && index < 3) {
-      // Focus the next input if value is entered
-      document.getElementById(`otp-input-${index + 1}`).focus();
+    // Focus the next input if value is entered
+    if (value && index < 3) {
+      document.getElementById(`otp-input-${index + 1}`).focus(); // Corrected backticks
+    } 
+    // Focus the previous input if backspace is pressed and the current input is empty
+    else if (value === '' && index > 0) {
+      document.getElementById(`otp-input-${index - 1}`).focus(); // Focus previous input
     }
   };
 
   // Submit OTP
   const handleSubmit = (e) => {
     e.preventDefault();
-    const otpCode = otp.join('');
+    const otpCode = otp.join(''); // Combine OTP digits into a single string
+
+    // Check if the OTP is 4 digits
     if (otpCode.length === 4) {
-      alert(`OTP entered: ${otpCode}`);
-      // Call API for verification here
-      // After successful OTP verification, navigate to admin collection page
-      navigate('/AdminCollection');
+        alert(`OTP entered: ${otpCode}`); // Display the entered OTP for debugging
+
+        // Simulating API call for OTP verification
+        const otpVerified = true; // Replace this with actual verification logic
+
+        if (otpVerified) {
+            // Redirect accordingly
+            if (isAdmin) {
+                navigate('/AdminDashboard'); // Redirect to Admin Dashboard
+            } else {
+                navigate('/UserDashboard'); // Redirect to User Dashboard
+            }
+        } else {
+            alert('Invalid OTP. Please try again.'); // Handle invalid OTP
+        }
     } else {
-      alert('Please enter a valid 4-digit OTP');
+        alert('Please enter a valid 4-digit OTP'); // Handle invalid OTP length
     }
-  };
+};
 
   // Resend OTP
   const resendOtp = () => {
@@ -75,12 +87,11 @@ function AdminUserOtp() {
             {otp.map((digit, index) => (
               <input
                 key={index}
-                id={`otp-input-${index}`}
+                id={`otp-input-${index}`}  
                 type='text'
                 value={digit}
                 maxLength='1'
-                onChange={(e) => handleOtpChange(e.target.value, index, e)}
-                onKeyDown={(e) => handleOtpChange('', index, e)}
+                onChange={(e) => handleOtpChange(e.target.value, index)}
                 className='otp-input'
               />
             ))}
@@ -88,7 +99,7 @@ function AdminUserOtp() {
 
           <div className='timer-section'>
             <p className={timer > 0 ? 'timer' : 'timer-expired'}>
-              {timer > 0 ? `Resend OTP in 00:${timer < 10 ? `0${timer}` : timer}` : 'OTP expired!'}
+              {timer > 0 ? `Resend OTP in 00:${timer < 10 ? `0${timer}` : timer}` : 'OTP expired!'} 
             </p>
           </div>
 
@@ -104,7 +115,7 @@ function AdminUserOtp() {
             <button
               type='button'
               onClick={resendOtp}
-              className={`otp-button ${resendDisabled ? 'disabled-button' : 'resend-button'}`}
+              className={`otp-button ${resendDisabled ? 'disabled-button' : 'resend-button'}`}  
             >
               Resend OTP
             </button>
