@@ -39,7 +39,7 @@
   animation: fadeIn 2s ease-out;
   max-width: 400px; /* Maintain a maximum width */
   width: 100%; /* Full width */
-  height: 450px; /* Set a fixed height to maintain size */
+  height: 500px; /* Set a fixed height to maintain size */
   border-radius: 15px; /* Add border radius for consistent styling */
   display: flex; /* Use flexbox for alignment */
   flex-direction: column; /* Align items vertically */
@@ -99,24 +99,51 @@
 }
 
 .input-group {
-  margin-bottom: 15px;
-  text-align: left;
+    margin-bottom: 15px; /* Space between input groups */
+    text-align: left; /* Align text to the left */
 }
 
 .input-group label {
-  color: #1a237a;
-  display: block;
-  margin-left: 0px;
-  font-weight: bold;
+    color: #1a237a; /* Color of the label */
+    display: block; /* Ensure the label is on its own line */
+    margin-bottom: 5px; /* Space below the label */
+    font-weight: bold; /* Bold text for the label */
+    font-size: 16px; /* Consistent font size for labels */
 }
 
-.input-group input {
-  width: 100%;
-  padding: 5px;
-  margin-top: 5px;
-  border-radius: 5px;
-  border: 1px solid #ddd;
+.input-wrapper {
+    position: relative; /* Positioning context for the icon */
+    width: 100%; /* Full width for the input wrapper */
 }
+
+
+
+.input-wrapper input {
+    width: 100%; /* Full width of the input */
+    padding: 10px 10px 10px 40px; /* Adjust padding for the icon */
+    border-radius: 5px; /* Rounded corners */
+    border: 1px solid #ddd; /* Border styling */
+    box-sizing: border-box; /* Include padding in width */
+    height: 40px; /* Fixed height for consistency */
+    font-size: 16px; /* Ensure text size is consistent */
+}
+
+.input-icon {
+    position: absolute; /* Position the icon inside the input */
+    left: 10px; /* Position the icon 10px from the left */
+    top: 50%; /* Center the icon vertically */
+    transform: translateY(-50%); /* Align icon vertically */
+    color: #888; /* Set the icon color */
+    pointer-events: none; /* Prevent icon from blocking clicks */
+}
+
+.input-wrapper .fa-eye,
+.input-wrapper .fa-eye-slash {
+    left: 300px;
+    cursor: pointer; /* Change cursor to indicate clickability */
+    pointer-events: all;  /* Move the eye icon slightly to the right */
+}
+
 
 .login-button {
   width: 40%;
@@ -228,7 +255,7 @@
 
 /* Heading style */
 .headingreg {
-  color: #008080;
+  color: #1a237a;
   margin-bottom: 20px; /* Space below the heading */
   font-size: 24px;
   font-weight: bold;
@@ -258,7 +285,7 @@
 }
 
 .field-container label {
-  color: teal;
+  color: #1a237a;
   margin-bottom: 5px;
   font-weight: bold;
 }
@@ -277,21 +304,48 @@ select {
 
 /* Button styles */
 .submit-btn {
-  padding: 10px 20px;
-  background: teal;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px; /* Updated padding */
+  background:#1a237a ; /* Teal background */
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 5px; /* Rounded corners */
   font-size: 16px;
   cursor: pointer;
   margin-top: 20px;
-  width: 100%;
+  width: 100%; /* Full width */
 }
 
 /* Button hover effect */
 .submit-btn:hover {
-  background-color: #006666;
+  background-color: #1a237a; /* Darker teal on hover */
 }
+
+/* Hide button text when loading */
+.submit-btn.loading .button-text {
+  visibility: hidden;
+}
+
+/* Spinner styling */
+.spinner {
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border: 3px solid #c0c0c0;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
 
 /* Note styles */
 .note {
@@ -429,13 +483,13 @@ select {
 
 .otp-title {
   font-size: 1.75rem;
-  color: #00acb1;
+  color: #1a237a;
   margin-bottom: 10px;
 }
 
 .otp-instruction {
   font-size: 0.85rem;
-  color: #00acb1;
+  color: #1a237a;
   margin-bottom: 15px;
 }
 
@@ -474,7 +528,7 @@ select {
   font-size: 0.9rem;
   text-align: center;
   margin: 0 2px;
-  border: 1px solid #00acb1;
+  border: 1px solid #1a237a;
   border-radius: 5px;
   background-color: #fff;
   transition: all 0.2s ease; /* Smooth transition */
@@ -482,7 +536,7 @@ select {
 
 .otp-input:focus {
   outline: none;
-  border-color: #00acb1;
+  border-color: #1a237a;
 }
 
 /* Timer Section */
@@ -491,7 +545,7 @@ select {
 }
 
 .timer {
-  color: #00acb1;
+  color: #1a237a;
 }
 
 .timer-expired {
@@ -507,11 +561,13 @@ select {
   border: none;
   cursor: pointer;
   margin-bottom: 10px;
-  background-color: #00acb1;
+  background-color: #1a237a;
 }
-
+.otp-button.loading .button-text {
+  visibility: hidden; /* Keeps text space but hides it */
+}
 .resend-button {
-  background-color: #00acb1;
+  background-color: #1a237a;
 }
 
 .disabled-button {
@@ -523,17 +579,17 @@ select {
 
 
 /* admindashboard 381 to 610 */
-
 .admin-collection-container {
   display: flex;
   padding-top: 100px;
   justify-content: center;
   min-height: 100vh;
   background-color: #ccdcde;
-  background-image: url('./Assets/images/welcome.jpg');
+  background-image: url('./Assets/images/img1.jpg');
   background-size: 100% 100%;
   font-family: 'Merriweather', serif;
 }
+
 
 .content {
   width: 80%;
@@ -571,36 +627,26 @@ select {
 .table {
   width: 100%;
   margin-top: 20px;
-  color: #00acb1;
-  border-collapse: collapse;  /* Ensures no gaps between table cells */
+  color: #1cbfc5;
+  border-collapse: collapse; /* Ensures no gaps between table cells */
 }
 
 .table th, 
 .table td {
-  border: 2px solid #333;  /* Darker border for table cells */
+  border: none; /* Remove all borders for th and td */
   padding: 10px;
   text-align: left;
 }
 
 .table th {
-  background-color: #f2f2f2;  /* Light background for table header */
+  background-color: #f2f2f2; /* Light background for table header */
   font-weight: bold;
-  position: relative;
-}
-
-.table th::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;  /* Thickness of the line */
-  background-color: #777;  /* Color of the subtle line */
 }
 
 .table td {
-  background-color: #fff;  /* White background for table rows */
+  background-color: #fff; /* White background for table rows */
 }
+
 
 .table-striped tbody tr:nth-of-type(odd) {
   background-color: #f9f9f9;  /* Light stripe effect for odd rows */
@@ -608,6 +654,35 @@ select {
 
 .table-hover tbody tr:hover {
   background-color: #d3f9f9;  /* Hover effect for rows */
+}
+
+/* Styles for Edit and Delete buttons */
+.table td button {
+  margin: 0 5px; /* Space between buttons */
+  padding: 5px 10px; /* Padding for buttons */
+  border: none; /* No border */
+  border-radius: 4px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+}
+
+/* Edit button styles */
+.table td button.edit-button {
+  background-color:#1a237a; /* Yellow background for Edit */
+  color: white; /* White text color */
+}
+
+.table td button.edit-button:hover {
+  background-color: #1a237a; /* Darker yellow on hover */
+}
+
+/* Delete button styles */
+.table td button.delete-button {
+  background-color: #dc3545; /* Red background for Delete */
+  color: white; /* White text color */
+}
+
+.table td button.delete-button:hover {
+  background-color: #c82333; /* Darker red on hover */
 }
 
 
@@ -666,20 +741,27 @@ select {
 }
 
 .welcome1 {
-  font-size: 3rem;
-  font-weight: 700;
-  text-align: center;
-  background: linear-gradient(90deg, #ff7e5f, #feb47b);
-  -webkit-background-clip: text;
-  color: transparent;
+  font-size: 2rem;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
   padding: 20px;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  
   margin-top: 20px;
-  animation: fadeIn 2s ease-in-out;
 }
 
+.welcome1 span:first-child {
+  color: rgb(238, 72, 42); /* "Welcome" text color */
+}
+
+.welcome1 span:last-child {
+  color: rgb(53, 53, 227); /* Name color */
+}
+
+
+
 .admin-name {
-  color: #fcb045;
+  color: #111;
   font-style: italic;
   font-weight: 900;
   text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
@@ -689,6 +771,7 @@ select {
 .admin-name:hover {
   color: #ff7e5f;
 }
+
 
 /* Animation for the welcome text */
 @keyframes fadeIn {
@@ -754,18 +837,23 @@ select {
 }
 
 .dropdown {
-  margin-right: 15px;
+font-family: Arial, Helvetica, sans-serif;
+  margin-right: 5px;
   width: 200px;
 }
 
 .add-button {
-  width: 120px;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #28a745;
+  width: 200px;
   border: none;
   border-radius: 10px;
 }
 
 /* Table styling */
 .table {
+  font-family: Arial, Helvetica, sans-serif;
   margin-top: 20px;
   background-color: #ffffff;
   border-radius: 20px;
@@ -835,12 +923,14 @@ select {
 
 /* Button hover effect */
 .tab-button:hover, .add-button:hover {
-  background-color: orange;
+  background-color: rgb(77, 227, 77);
   color: rgb(10, 1, 1);
 }
 
 .active {
-  background-color: orange;
+  font-family: Arial, Helvetica, sans-serif;
+   font-weight: 300;
+  background-color: #1a237a;
   color: white;
   margin-right: 10px;
   border: none;
@@ -854,11 +944,48 @@ select {
   padding: 100px;
   justify-content: center;
   min-height: 100vh;
+  position: relative;
   background-color: #ccdcde;
-  background-image: url('./Assets/images/img1.jpg');
-  background-size: 100% 100%;
   font-family: 'Merriweather', serif;
+ 
 }
+.text1{    
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: left;
+    padding: 20px;
+    margin-top: 20px;
+   
+}
+  .text1 span:first-child {
+    color: rgb(238, 72, 42); /* "Welcome" text color */
+  }
+  
+  .text1 span:last-child {
+    color: rgb(53, 53, 227); /* Name color */
+  }
+
+
+.user-collection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('./Assets/images/IMG-20240930-WA0004.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px); /* Adjust the blur value as needed */
+  z-index: -1;
+}
+
+.user-collection > * {
+  position: relative;
+  z-index: 1;
+}
+
 
 h1 {
   font-size: 24px;
@@ -912,23 +1039,28 @@ h1 {
   border: 2px solid black;
   text-align: center;
   font-weight: bold;
-
+   border-radius: 6px;
 }
 
 .book-table th {
   background-color: #f1f1f1;
 }
 
-.status-active {
-  color: green;
-  font-weight: bold;
-}
+ 
 
-.status-inactive {
+/* Blur the row for Submitted status */
+.status-submitted {
+  filter: blur(2px);
+  color: gray;
+  opacity: 0.6;
+}
+ 
+
+/* Style for expired status */
+.status-not-submitted {
   color: red;
   font-weight: bold;
 }
-
 
 
 /* USER PROFILE*/
@@ -1226,4 +1358,556 @@ h1 {
   0% { transform: scale(1); }
   50% { transform: scale(1.1); }
   100% { transform: scale(1); }
+}
+
+
+/* CSS for AdminDashboard */
+
+/* No specific styles for 'Issued', the row will appear as normal */
+.normal-status {
+  color: black; /* Normal text color */
+}
+
+/* Blur effect for 'Submitted' status */
+.blurred-status {
+  /* filter: blur(2px); Apply blur */
+  color: gray; /* Make it slightly gray to enhance the blur effect */
+  opacity: 0.6;
+}
+
+/* Red color text for 'Not Submitted' status */
+.red-status {
+  color: red; /* Red text color */
+  font-weight: bolder; /* Make the text bold for emphasis */
+}
+
+.grey-status {
+  background-color: grey; /* Color for submitted */
+  color: white; /* Optional: change text color for better contrast */
+}
+
+
+.profile-button {
+  background-color: rgb(63, 231, 63);
+  border: none;
+  cursor: pointer;
+  border-radius: 50%; /* Makes the button rounded */
+  width: 40px; /* Increased width of the button */
+  height: 40px; /* Increased height of the button */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px; /* Optional padding */
+  margin-top: -65px; /* Moves the button slightly up */
+}
+
+.profile-button:hover {
+  opacity: 0.8; /* Optional: add hover effect */
+}
+.profile-button svg {
+  color: white; /* Change icon color to white */
+  width: 40px; /* Increase icon size */
+  height: 40px; /* Increase icon size */
+}
+
+.right-controls {
+  display: flex;
+  align-items: flex-start; /* Aligns items to the start (top) */
+}
+.pagination-controls {
+  display: flex; /* Ensures horizontal alignment of buttons */
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pagination-controls button {
+  border-radius: 50%; /* Makes the buttons circular */
+  width: 60px; /* Fixed width for the circle */
+  height: 40px; /* Fixed height for the circle */
+  display: flex; /* Center align text inside */
+  align-items: center; /* Vertically center text */
+  justify-content: center; /* Horizontally center text */
+  margin: 0 5px; /* Optional: Add horizontal margin for spacing */
+  border: 1px solid black; /* Optional: Add a border for visibility */
+  background-color: white; /* Background color for the button */
+  color: black; /* Text color */
+}
+
+
+.pagination-controls button {
+  background-color: white; /* Bootstrap primary blue */
+  color: black;
+  border: none;
+  margin: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.pagination-controls button:hover {
+  background-color: rgb(63, 231, 63) /* Darker blue on hover */
+}
+
+.pagination-controls button.active {
+  background-color: #1a237a; /* Green for the active page */
+  color: white;
+}
+
+.pagination-controls button:disabled {
+  background-color: #6c757d; /* Grey for disabled buttons */
+  cursor: not-allowed;
+}
+
+.pagination-controls1 {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pagination-controls1 button {
+  background-color: white;
+  color: black;
+  border: none;
+  margin: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+  box-sizing: border-box; /* Ensure padding and borders don't affect the size */
+}
+
+.pagination-controls1 button:hover {
+  background-color: #1a237a;
+}
+
+.pagination-controls1 button.active {
+  background-color: #1a237a; /* Keep the background color different for active */
+  color: white;
+  box-sizing: border-box; /* Prevent any size increase */
+}
+
+.pagination-controls1 button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+
+.circle-pagination-item {
+  border-radius: 50%; /* Makes the pagination item a circle */
+  width: 40px;        /* Fixed width for the circle */
+  height: 40px;       /* Fixed height for the circle */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  margin: 0 5px;
+  padding: 0;
+}
+
+.circle-pagination-item.active {
+  background-color: #007bff; /* Primary color for active state */
+  color: white;
+  border: none;              /* Removes default border */
+}
+
+.circle-pagination-item:hover {
+  background-color: #0056b3; /* Slightly darker shade on hover */
+  color: white;
+}
+
+
+
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Slightly darker overlay for better contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  border: 5px solid transparent; /* Adjusted thickness */
+  border: 5px solid #c0c0c0; /* Set the border color to a brighter silver for the entire spinner */
+  border-radius: 50%; /* Circular shape */
+  width: 40px; /* Spinner size */
+  height: 40px; /* Spinner size */
+  border-top-color: transparent; /* Hide the top part to create the spinning effect */
+  animation: spin 1s linear infinite; /* Spinning animation */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/* Button styling */
+.login-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* Ensure full width remains the same */
+  height: 50px; /* Set a consistent height */
+  padding: 0 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #1a237a;
+  border: none;
+  cursor: pointer;
+}
+
+/* Hidden text when loading */
+.login-button.loading .button-text {
+  visibility: hidden; /* Keeps text space but hides it */
+}
+
+/* Spinner for button */
+.spinner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #c0c0c0;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/*MAIN PAGE */
+
+.mainpage{
+  height:max-content;
+}
+
+.mainpage-div {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mainpage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height:240%;
+  background-image: url('./Assets/images/apt.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: brightness(55%); 
+  z-index: -1; 
+}
+
+.mainpage-div h1 {
+  color: white;
+  font-weight: bold;
+  margin-top: 10px; 
+  margin-left: 80px;
+  text-shadow: 2px 2px 4px rgb(132, 132, 132);
+}
+.span{
+  color: white;
+  display: flex;
+}
+.mainpage-div h3 {
+  color: blue;
+  font-weight: bold;
+  margin-top: 10px; 
+  text-shadow: 2px 2px 4px rgb(132, 132, 132);
+}
+.title-with-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Adjust spacing as needed */
+}
+
+.title-with-logos h3 {
+  margin: 0; /* Remove default margin on heading */
+}
+
+.side-logo {
+  width: 50px; /* Adjust size to fit layout */
+  height: auto;
+}
+
+.mainpage-div h5 {
+  font-weight: bold;
+  color: rgb(240, 240, 240);
+}
+.mainpage-div h6{
+  margin-top: 4%;
+  color: white;
+  font-weight: bold;
+}
+.img {
+  max-width:8%;
+  height: auto;
+}
+#links{
+ font-size: medium;
+ float: right;
+ text-decoration: none;
+ color:rgb(183, 182, 182);
+ padding-right:3%;
+ padding-top:1%;
+ font-weight: bold;
+}
+#links:hover{
+  color: rgb(255, 255, 255);
+ }
+ 
+ .contact-head-div h1{
+  font-weight: bold;
+  padding-top: 1%;
+}
+.img-logo{
+ height: 5%;
+ width:5%;
+}
+.map{
+ border: 5px solid rgb(94, 94, 94);
+ border-radius: 15px;
+ height:60vh;
+ width:100%;
+}
+video{
+ border: #000;
+ border-radius: 3%;
+ height: 100%;
+ width: 100%;
+}
+
+.contact-details{
+ padding-top: 3%;
+ color: white;
+
+}
+.contact-details a{
+ color: white;
+ padding:2%;
+}
+.contact-details a:hover{
+ color:rgb(0, 34, 255);
+}
+.contact-details h3:hover{
+ color:rgb(0, 34, 255);
+}
+.icon{
+ height: 2%;
+ width: 2%;
+}
+
+.logos{
+ overflow: hidden;
+ padding: 1%;
+ background: linear-gradient(80deg, #aaaaaa, #ffffff70);
+ white-space: nowrap;
+ position: relative;
+ height: 34vh;
+ z-index: 1;
+ border-radius: 15px;
+}
+.logos::before,
+.logos::after{
+  position: absolute;
+  top: 0;
+  width: 270px;
+  height: 100%;
+  content: "";
+  z-index: 2;
+  left: 0;
+  right: 0;
+}
+.logos::before{
+ left: 0;
+}
+.logos::after{
+  right:0;
+}
+
+.logos-slide {
+  overflow: hidden;
+  display: inline-block;
+  animation: slide 50s linear infinite;
+}
+.logos-slide img{
+  margin: -3px 15px;
+  object-fit: cover;
+}
+.slide_image {
+  background-color: #ffff;
+  border-radius: 7px;
+  height:200px;
+  width: 255px; 
+  margin: -3px 15px;
+  object-fit: cover;
+}
+
+.logos:hover .logos-slide{
+  animation-play-state: paused;
+}
+
+.about-divs{
+  display: flex;
+  justify-content: space-between;
+}
+.about-library{
+  background: linear-gradient(84deg, rgb(247 0 0 / 92%), rgb(176, 176, 176));
+  background-size: contain;
+  width: 48%;
+  height: fit-content;
+  padding: 2%;
+  border: none;
+  border-radius: 15px;
+}
+.about-library h4{
+  text-shadow:
+  -1px -1px 0 #ffffff,  
+   2px -1px 0 #ffffff,
+  -1px  2px 0 #ffffff,
+   2px  2px 0 #ffffff;
+  color: rgb(5, 5, 180);
+  font-weight: 600;
+  text-align: center;
+}
+.about-library ol{
+  color: white;
+   text-align: justify;
+}
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+  font-weight: bold;
+  color: #c44a12;
+  font-size: 25px;
+  font-weight: 700;
+  text-shadow:
+    -2px -2px 0 rgb(255, 255, 255),
+    2px -2px 0 rgb(255, 255, 255),
+    -2px 2px 0 rgb(255, 255, 255),
+    2px 2px 0 rgb(255, 255, 255);
+    
+  /* Adjust positioning to move slightly upwards */
+  padding-top: 3%;  /* Decrease this value */
+  margin-top: -10px;  /* Or use negative margin for finer control */
+}
+
+ol h5{
+  color:rgb(67, 2, 2);
+  font-weight: bold;
+}
+footer{
+  background-color: rgb(8, 8, 78);
+  height: 40vh;
+  text-align: center;
+  padding-top: 2%;
+  color: white;
+}
+footer a{
+  text-decoration: none;
+  color: rgb(188, 188, 188);
+}
+footer a:hover{
+  color: blue;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0); 
+  }
+  to {
+    transform: translateX(-100%); 
+  }
+}
+@media (max-width: 768px) {
+  .mainpage-div {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-top: 10px; 
+  h5 {
+    font-size: 16px;
+  }
+
+  img {
+    max-width: 50%; 
+  }
+}
+}
+
+/* IMAGE Scroll*/
+
+.logos{
+  overflow: hidden;
+  padding: 1%;
+  background: linear-gradient(80deg, #aaaaaa, #ffffff70);
+  white-space: nowrap;
+  position: relative;
+  height: 34vh;
+  z-index: 1;
+  border-radius: 15px;
+}
+.logos::before,
+.logos::after{
+  position: absolute;
+  top: 0;
+  width: 270px;
+  height: 100%;
+  content: "";
+  z-index: 2;
+  left: 0;
+  right: 0;
+}
+.logos::before{
+ left: 0;
+}
+.logos::after{
+  right:0;
+}
+
+.logos-slide {
+  overflow: hidden;
+  display: inline-block;
+  animation: slide 50s linear infinite;
+}
+.logos-slide img{
+  margin: -3px 15px;
+  object-fit: cover;
+}
+.slide_image {
+  background-color: #ffff;
+  border-radius: 7px;
+  height:200px;
+  width: 255px;
+  margin: -3px 15px;
+  object-fit: cover;
+}
+
+.logos:hover .logos-slide{
+  animation-play-state: paused;
 }
